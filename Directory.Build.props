@@ -10,8 +10,8 @@
 		<RepositoryType>git</RepositoryType>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 
-		<VersionPrefix>0.1.0</VersionPrefix>
-		<VersionSuffix>alpha</VersionSuffix>
+		<VersionPrefix>1.0.1</VersionPrefix>
+		<VersionSuffix>local</VersionSuffix>
 
 		<IsPackable>false</IsPackable>
 		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>

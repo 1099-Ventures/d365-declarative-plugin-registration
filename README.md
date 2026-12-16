@@ -2,8 +2,6 @@
 
 Register Dataverse plugin steps and images from attributes on the plugin classes themselves, and apply that registration from the command line or a pipeline, on any OS.
 
-> **Status: alpha.** `plan`, `apply` and `export` are in use against a real environment, with `apply` running from an Azure DevOps pipeline. Expect breaking changes before 1.0.
-
 ## Why
 
 Plugin steps are usually registered by hand in the Plugin Registration Tool. That tool is Windows-only, the registration it creates lives only in the target environment, and nothing ties it back to the code. Steps drift, images get forgotten, and a missing pre-image shows up at runtime as a `NullReferenceException`.
@@ -56,13 +54,13 @@ The attribute source targets C# 7.3 so that it builds in classic .NET Framework 
 Add the attributes to the plugin project. The project must use `PackageReference`, since `packages.config` doesn't support source-only packages:
 
 ```xml
-<PackageReference Include="Ten99.D365.PluginRegistration" Version="0.1.0-alpha" PrivateAssets="all" />
+<PackageReference Include="Ten99.D365.PluginRegistration" Version="1.0.0" PrivateAssets="all" />
 ```
 
 Install the CLI:
 
 ```bash
-dotnet tool install --global Ten99.D365.PluginRegistration.Tool --prerelease
+dotnet tool install --global Ten99.D365.PluginRegistration.Tool
 ```
 
 ## Using the CLI
@@ -127,7 +125,7 @@ The tests run on Microsoft.Testing.Platform. They build a .NET Framework fixture
 
 ## Releasing
 
-The GitHub Actions workflow `.github/workflows/ci.yml` builds and tests every pull request and every push to `main`. Pushing a tag `v<semver>` (for example `v0.1.0-alpha.1`) also publishes both packages to nuget.org with that version, using nuget.org trusted publishing, so no API key is stored.
+The GitHub Actions workflow `.github/workflows/ci.yml` builds and tests every pull request and every push to `main`. Pushing a tag `v<semver>` (for example `v1.0.0`) also publishes both packages to nuget.org with that version, using nuget.org trusted publishing, so no API key is stored.
 
 ## Contributing
 
